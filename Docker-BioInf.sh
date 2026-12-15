@@ -131,7 +131,17 @@ END
   cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /sbin/rstudio-server version)" | sort -k2
   [ -e /data/rstudio-server-latest-amd64.deb ] && rm /data/rstudio-server-latest-amd64.deb
   wget -nv https://www.rstudio.org/download/latest/stable/server/jammy/rstudio-server-latest-amd64.deb -O /data/rstudio-server-latest-amd64.deb
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /sbin/rstudio-server version)" | awk '!/2026.09/ {print $1}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/rstudio-server-latest-amd64.deb
+  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /sbin/rstudio-server version)" | awk '!/2026.10/ {print $1}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/rstudio-server-latest-amd64.deb
+
+  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && LC_ALL=C.UTF-8 QT_QPA_PLATFORM=offscreen /usr/bin/ChromaZ --version --quit)" | sort -k2
+  [ -e /data/ChromaZ_Linux_Install_amd64.deb ] && rm /data/ChromaZ_Linux_Install_amd64.deb
+  wget -nv https://github.com/zajakin/ChromaZ/releases/latest/download/ChromaZ_Linux_Install_amd64.deb -O /data/ChromaZ_Linux_Install_amd64.deb
+  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/ChromaZ_Linux_Install_amd64.deb
+
+  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /usr/bin/liftoverz --version)" | sort -k2
+  [ -e /data/LiftOverZ-linux-installation.deb ] && rm /data/LiftOverZ-linux-installation.deb
+  wget -nv https://github.com/zajakin/LiftOverZ/releases/latest/download/LiftOverZ-linux-installation.deb -O /data/LiftOverZ-linux-installation.deb
+  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/LiftOverZ-linux-installation.deb
 
   # Check the mounted folders for staff
   mount | awk -F '/' '/\/home/ {print $4}' > mounted.lst && awk '!/^#/ {print $2}' staff.tsv > staff.lst && grep -vxf mounted.lst staff.lst > mount.lst 
