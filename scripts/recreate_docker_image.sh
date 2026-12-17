@@ -1,6 +1,6 @@
 #!/usr/bin/bash
   nuser=$1
-  [ $nuser == "" ] && echo "Usage: recreate_docker_image.sh <user name>" && exit
+  [ "$nuser" = "" ] && echo "Usage: recreate_docker_image.sh <user name>" && exit
 
   echo $nuser
   WD=`pwd`
@@ -16,5 +16,5 @@
   docker stop $nuser
   docker rm $nuser
 
-  [ $nuser != "" ] && $SD/add_user.sh $nuser
-  [ $nuser != "" ] && $SD/remove_not_used_docker_images.sh
+  [ "$nuser" != "" ] && $SD/add_user.sh $nuser
+  [ "$nuser" != "" ] && $SD/remove_not_used_docker_images.sh
