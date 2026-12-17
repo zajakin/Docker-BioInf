@@ -6,11 +6,11 @@
   
   # wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/Docker-BioInf-per-student.sh -O $WD/Docker-BioInf-per-student.sh
   [ ! -d $WD/scripts ] && mkdir $WD/scripts
-	for f in Docker-BioInf-per-student.sh scripts/update.sh scripts/add_user.sh scripts/lastVisit.sh
-	do
+  for f in Docker-BioInf-per-student.sh scripts/update.sh scripts/add_user.sh scripts/lastVisit.sh
+  do
     wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/$f -O $WD/$f
-		chmod +x $WD/$f
-	done
+    chmod +x $WD/$f
+  done
   # wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/scripts/update.sh -O $WD/scripts/update.sh
   # wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/scripts/add_user.sh -O $WD/scripts/add_user.sh
   # wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/scripts/delete_user.sh -O $WD/scripts/delete_user.sh
