@@ -128,34 +128,11 @@ END
   cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} /usr/bin/supervisorctl -c /etc/supervisor/conf.d/supervisord.conf restart 6_nginx
   cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} /usr/bin/supervisorctl -c /etc/supervisor/conf.d/supervisord.conf restart 5_sshd
   
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /sbin/rstudio-server version)" | sort -k2
-  [ -e /data/rstudio-server-latest-amd64.deb ] && rm /data/rstudio-server-latest-amd64.deb
-  wget -nv https://www.rstudio.org/download/latest/stable/server/jammy/rstudio-server-latest-amd64.deb -O /data/rstudio-server-latest-amd64.deb
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /sbin/rstudio-server version)" | awk '!/2026.10/ {print $1}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/rstudio-server-latest-amd64.deb
-
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && LC_ALL=C.UTF-8 QT_QPA_PLATFORM=offscreen /usr/bin/ChromaZ --version --quit)" | sort -k2
-  [ -e /data/ChromaZ_Linux_Install_amd64.deb ] && rm /data/ChromaZ_Linux_Install_amd64.deb
-  wget -nv https://github.com/zajakin/ChromaZ/releases/latest/download/ChromaZ_Linux_Install_amd64.deb -O /data/ChromaZ_Linux_Install_amd64.deb
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/ChromaZ_Linux_Install_amd64.deb
-
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} bash -c "(echo -n '{}    ' && /usr/bin/liftoverz --version)" | sort -k2
-  [ -e /data/LiftOverZ-linux-installation.deb ] && rm /data/LiftOverZ-linux-installation.deb
-  wget -nv https://github.com/zajakin/LiftOverZ/releases/latest/download/LiftOverZ-linux-installation.deb -O /data/LiftOverZ-linux-installation.deb
-  cat  staff.tsv users.tsv | awk '!/^#/ {print $2}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/LiftOverZ-linux-installation.deb
-
-  # Check the mounted folders for staff
-  mount | awk -F '/' '/\/home/ {print $4}' > mounted.lst && awk '!/^#/ {print $2}' staff.tsv > staff.lst && grep -vxf mounted.lst staff.lst > mount.lst 
-  awk -F"\t" '!/^#/ {print $NF}' staff.tsv | grep -f mount.lst | xargs -l1 bash -c 
-  echo "  Mounted" && grep -f mounted.lst staff.lst && echo "  Not mounted" && grep -v -f mounted.lst staff.lst
   # View non staff dockers
   docker ps -a --format '{{.Names}}' | grep -v -f staff.lst | grep -v "^user"
   # View users without dockers
   ls ~/.. > users.lst; grep -v -f staff.lst users.lst | grep -v "^user"
   # check users and space
-  cat /etc/passwd | awk -F':' '/home/ {print $1 "\t" "\t" $6 "\t" "\t" $NF}'
-  df -h | grep ^/dev/
-  sudo repquota -as | awk '!($3~/K$/) && (NR>5) {print $3 "\t" $1}' | sort -hr
-  docker ps -a --format '{{.Size}}  {{.Names}}' | sort -hr
   docker images
   docker volume ls
   docker system df
@@ -216,20 +193,4 @@ nuser="user300"
   docker ps -a | sed 's/".*"/CMD/g' > dockers && docker images -a --format '{{.Repository}} {{.Tag}}' | awk '!/<none>/{print $1}' | xargs -i grep "{}" dockers | awk '{print $4 " " $5 " " $6 "\t" $7 " " $8 " " $9 "\t" $2 "\t" $NF}'
   # Remove not used Docker images
   docker rmi $(docker images -q)
-  
-  function lastVisit {
-    docker ps -a > dockers
-    for u in $(basename -a $(ls -d /home/*)); do
-      lastb=0
-      [ -e /home/$u/$u/.bash_history ] && lastb=`stat -c %Y /home/$u/$u/.bash_history`
-      lastw=0
-      [ $(sudo grep -c -v ' - - ' /home/$u/log/nginx-access.log) -gt 0 ] && lastw=`sudo grep -av ' - - ' /home/$u/log/nginx-access.log | awk 'END{gsub("\[",""); print $4}' | awk '{gsub("[/:]",FS,$0); print mktime(sprintf("%d %d %d %d %d %d",$3,(((index("JanFebMarAprMayJunJulAugSepOctNovDec",$2)-1)/3)+1),$1,$4,$5,$6) )}'`
-      last=$lastb
-      [ $lastb -lt $lastw ] && last=$lastw
-      echo -e "`date +'%Y-%m-%d' --date=@$last`\t`date +'%Y-%m-%d' --date=@$lastb`\t`date +'%Y-%m-%d' --date=@$lastw`\t$u\t`awk "/$u\$/{print \\$4 \\$5 \"_\" \\$7 \\$8 \\$9}" dockers`\t`sudo cat /home/$u/setup/installed_packages.txt | tr '\n' ' '`"
-    done
-  }
-  docker ps -a  --format '{{.Names}}' > dockers && awk '!/^#/ {print $2}' staff.tsv | grep -v -f dockers
-  [ ! -d users ] && mkdir users
-  lastVisit | sort > users/users_$(date +'%Y-%m-%d').txt
-  cat users/users_$(date +'%Y-%m-%d').txt
+ 
