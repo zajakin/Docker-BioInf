@@ -5,7 +5,9 @@
   [ `basename $WD` == "scripts" ] && WD=`dirname $WD`
   
   [ ! -d $WD/scripts ] && mkdir $WD/scripts
-  for f in Docker-BioInf-per-student.sh scripts/update.sh scripts/add_user.sh scripts/disk_usage.sh scripts/remount_all.sh scripts/lastVisit.sh
+  for f in Docker-BioInf-per-student.sh \
+           scripts/update.sh scripts/add_user.sh scripts/disk_usage.sh scripts/docker_images_versions.sh scripts/recreate_docker_image.sh \
+           scripts/remount_all.sh scripts/remove_not_used_docker_images.sh scripts/lastVisit.sh
   do
     wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/$f -O $WD/$f
     chmod +x $WD/$f
@@ -43,6 +45,3 @@
   sudo apt dist-upgrade -y --no-install-recommends
   sudo apt autoremove -y
   sudo apt autoclean -y
-
-  
-  

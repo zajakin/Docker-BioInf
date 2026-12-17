@@ -98,7 +98,11 @@ END
   grep -h -v "^#" staff.tsv | uniq | tr '\t' ' ' | sudo xargs -l -P 1 ./Docker-BioInf-per-student.sh
   sudo sh -c 'cat /home/user*/docker.txt' | tee docker.txt
 
-  exit  # Not start later code automatically
+  exit
+  
+  
+  ###################### Not start later code automatically #####################
+  
   #run command for users
   cat  staff.tsv users.tsv | awk -F"\t" '!/^#/ {print $NF}' | xargs -l1 bash -c 
   # lazy unmount 
@@ -185,12 +189,6 @@ nuser="user300"
   # docker rmi $(docker images -q)
   # Remove all Docker volumes
   # docker volume rm $(docker volume ls | awk '!/^DRIVER/{print $2}')
-  # Old versions of Docker images
-  docker ps -a | sed 's/".*"/CMD/g' > dockers && docker images -a --filter "dangling=true" -q | xargs -i grep "  {}  " dockers | awk '{print $4 " " $5 " " $6 "\t" $7 " " $8 " " $9 "\t" $2 "\t" $NF}'
   #Volumes
   (docker ps -a -q | xargs docker inspect -f '{{ .Mounts }}') | sed 's!/var/lib/docker/volumes/!!g' | sed 's!volume !!g'
-  # Actual versions
-  docker ps -a | sed 's/".*"/CMD/g' > dockers && docker images -a --format '{{.Repository}} {{.Tag}}' | awk '!/<none>/{print $1}' | xargs -i grep "{}" dockers | awk '{print $4 " " $5 " " $6 "\t" $7 " " $8 " " $9 "\t" $2 "\t" $NF}'
-  # Remove not used Docker images
-  docker rmi $(docker images -q)
- 
+
