@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+  nuser=$1
+  echo $nuser
+  WD=`pwd`
+  WD=`readlink -f $0`
+  WD=`dirname $WD`
+  [ `basename $WD` == "scripts" ] && WD=`dirname $WD`
+  
+  wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/Docker-BioInf-per-student.sh -O $WD/Docker-BioInf-per-student.sh
+  chmod +x $WD/Docker-BioInf-per-student.sh
+  docker pull ghcr.io/zajakin/docker-bioinf
+  [ $nuser == "" ] && grep -h -v "^#" staff.tsv | uniq | tr '\t' ' ' | sudo xargs -l -P 1 $WD/Docker-BioInf-per-student.sh
+  [ $nuser != "" ] && awk -F"\t" "/\t$nuser\t/ {print}" staff.tsv | tr '\t' ' ' | sudo xargs -l -P 10 $WD/Docker-BioInf-per-student.sh
