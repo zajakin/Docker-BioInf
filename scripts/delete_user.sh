@@ -38,7 +38,7 @@
   [ -d "$OUT" ] && while [ -d $OUT ]
   do
     OUT="$OOUT.$i"
-    i=`echo "$i+1" | bc`
+    i=$(($i + 1))
   done
 
 	echo "User $nuser will be deleted and data moved to $OUT (WD=$WD BD=$BD to=$to OUT=$OUT) "
