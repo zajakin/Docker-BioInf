@@ -41,6 +41,12 @@ RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.utf8 UTF-8/' /etc/locale.gen && \
 # RUN  wget -nv http://ftp.de.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1n-0+deb11u3_amd64.deb && \
 # 	env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./libssl1.1_1.1.1n-0+deb11u3_amd64.deb && \
 # 	rm libssl1.1_1.1.1n-0+deb11u3_amd64.deb
+RUN wget -nv https://github.com/zajakin/ChromaZ/releases/latest/download/ChromaZ_Linux_Install_amd64.deb && \
+  env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./ChromaZ_Linux_Install_amd64.deb && \
+	rm ChromaZ_Linux_Install_amd64.deb
+RUN wget -nv https://github.com/zajakin/LiftOverZ/releases/latest/download/LiftOverZ-linux-installation.deb && \
+  env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./LiftOverZ-linux-installation.deb && \
+	rm LiftOverZ-linux-installation.deb
 RUN wget -nv https://www.rstudio.org/download/latest/stable/server/jammy/rstudio-server-latest-amd64.deb && \
   env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./rstudio-server-latest-amd64.deb && \
 	apt-get autoremove -y && \
