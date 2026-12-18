@@ -20,4 +20,5 @@
   }
   [ ! -d $WD/users ] && mkdir $WD/users
   lastVisit | sort > $WD/users/users_$(date +'%Y-%m-%d').txt
+  [ -e $WD/sync_admin.sh ] && $WD/sync_admin.sh
   cat $WD/users/users_$(date +'%Y-%m-%d').txt

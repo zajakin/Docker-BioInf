@@ -39,7 +39,8 @@
   cat  $WD/staff.tsv $WD/users.tsv | grep '[^[:space:]]' | awk '!/^#/ {print $2}' | xargs -i docker exec {} env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /data/LiftOverZ-linux-installation.deb
   
   cat  $WD/staff.tsv $WD/users.tsv | grep '[^[:space:]]' | awk '!/^#/ {print $2}' | xargs -i docker exec {}  bash -c "echo -n '{}    ' && /usr/bin/supervisorctl -c /etc/supervisor/conf.d/supervisord.conf start 7_update"
-  
+  [ -e $WD/sync_admin.sh ] && $WD/sync_admin.sh
+
   sudo apt update
   sudo apt upgrade -y --no-install-recommends
   sudo apt dist-upgrade -y --no-install-recommends
