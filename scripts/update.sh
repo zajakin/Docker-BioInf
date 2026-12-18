@@ -7,7 +7,7 @@
   [ ! -d $WD/scripts ] && mkdir $WD/scripts
   for f in Docker-BioInf.sh Docker-BioInf-per-student.sh \
            scripts/update.sh scripts/add_user.sh scripts/disk_usage.sh scripts/docker_images_versions.sh scripts/recreate_docker_image.sh \
-           scripts/remount_all.sh scripts/remove_not_used_docker_images.sh scripts/lastVisit.sh
+           scripts/remount_all.sh scripts/remove_not_used_docker_images.sh scripts/lastVisit.sh scripts/delete_user.sh
   do
     wget --no-cache https://github.com/zajakin/Docker-BioInf/raw/master/$f -O $WD/$f
     chmod +x $WD/$f
